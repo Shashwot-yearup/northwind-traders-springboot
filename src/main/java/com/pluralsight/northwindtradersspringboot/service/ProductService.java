@@ -40,7 +40,7 @@ public class ProductService {
         //update the existing product with the data form the updated data passed in
         existingProduct.setName(product.getName());
         existingProduct.setCategory(product.getCategory());
-        existingProduct.setUnitPrice(product.getUnitPrice());
+        existingProduct.setPrice(product.getPrice());
 
         //save the exisiting prodcut with updates
         return productRepository.save(existingProduct);

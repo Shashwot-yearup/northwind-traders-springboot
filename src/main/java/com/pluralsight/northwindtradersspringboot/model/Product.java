@@ -3,6 +3,8 @@ package com.pluralsight.northwindtradersspringboot.model;
 
 import jakarta.persistence.*;
 
+import java.math.BigDecimal;
+
 @Entity
 @Table(name = "Products")
 
@@ -20,10 +22,8 @@ public class Product {
     private long category;
 
     @Column(name = "UnitPrice")
-    private double unitPrice;
+    private BigDecimal price;
 
-
-    //Getters and Setters
     public int getProductId() {
         return productId;
     }
@@ -48,11 +48,12 @@ public class Product {
         this.category = category;
     }
 
-    public double getUnitPrice() {
-        return unitPrice;
+    public BigDecimal getPrice() {
+        return price;
     }
 
-    public void setUnitPrice(double unitPrice) {
-        this.unitPrice = unitPrice;
+    public void setPrice(BigDecimal price) {
+        this.price = price;
     }
 }
+
