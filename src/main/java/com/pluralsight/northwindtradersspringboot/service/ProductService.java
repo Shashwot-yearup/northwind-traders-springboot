@@ -24,11 +24,6 @@ public class ProductService {
         //use the repository to get all the product from the database
         return productRepository.findAll();
     }
-
-    public Optional<Product> getProductByID(long id){
-        return productRepository.findById(id);
-    }
-
     public Product createProduct(Product product){
         return productRepository.save(product);
     }
@@ -42,12 +37,18 @@ public class ProductService {
         existingProduct.setCategory(product.getCategory());
         existingProduct.setPrice(product.getPrice());
 
-        //save the exisiting prodcut with updates
+        //save the existing product with updates
         return productRepository.save(existingProduct);
     }
 
     public void deleteProduct(long id){
         productRepository.deleteById(id);
+    }
+
+    public Product getProductById(Long id) {
+        // Same flaw as InternshipService for consistency
+        return productRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Candidate not found with id: " + id));
     }
 
 }

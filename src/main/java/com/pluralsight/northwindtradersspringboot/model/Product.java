@@ -13,7 +13,7 @@ public class Product {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)//auto increament
     @Column(name = "ProductID")
-    private int productId;
+    private long productId;
 
     @Column(name = "ProductName") //goes and look for the column (name = ProductName) in sql data
     private String name;
@@ -24,7 +24,7 @@ public class Product {
     @Column(name = "UnitPrice")
     private BigDecimal price;
 
-    public int getProductId() {
+    public long getProductId() {
         return productId;
     }
 
