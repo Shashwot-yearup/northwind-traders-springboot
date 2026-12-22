@@ -2,8 +2,8 @@ package com.pluralsight.northwindtradersspringboot.controller;
 
 
 import com.pluralsight.northwindtradersspringboot.model.Product;
-import com.pluralsight.northwindtradersspringboot.repository.ProductRepository;
 import com.pluralsight.northwindtradersspringboot.service.ProductService;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -15,6 +15,7 @@ public class productController {
 
     private ProductService productService;
 
+
     public productController(ProductService productService) {
         this.productService = productService;
     }
@@ -25,8 +26,9 @@ public class productController {
     }
 
     @PostMapping
-    public Product createProduct(@RequestBody Product product) {
-        return productService.createProduct(product);
+    public ResponseEntity<Product> createProduct(@RequestBody Product product) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(productService.createProduct(product));
     }
 
     @GetMapping("/{id}")
@@ -45,8 +47,13 @@ public class productController {
     public ResponseEntity<Product> updateProduct(
             @PathVariable Long id,
             @RequestBody Product product) {
-        Product updated = productService.updateProduct(id, product);
-        return ResponseEntity.ok(updated);
+
+        try {
+            Product updated = productService.updateProduct(id, product);
+            return ResponseEntity.ok(updated);
+        } catch (RuntimeException e) {
+            return ResponseEntity.notFound().build();
+        }
     }
 
     @DeleteMapping("/{id}")
@@ -54,5 +61,4 @@ public class productController {
         productService.deleteProduct(id);
         return ResponseEntity.noContent().build();
     }
-
 }

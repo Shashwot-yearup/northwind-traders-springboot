@@ -18,8 +18,9 @@ public class Product {
     @Column(name = "ProductName") //goes and look for the column (name = ProductName) in sql data
     private String name;
 
-    @Column(name = "CategoryID")
-    private long category;
+    @ManyToOne
+    @JoinColumn(name = "CategoryID")
+    private Category category;
 
     @Column(name = "UnitPrice")
     private BigDecimal price;
@@ -28,7 +29,7 @@ public class Product {
         return productId;
     }
 
-    public void setProductId(int productId) {
+    public void setProductId(long productId) {
         this.productId = productId;
     }
 
@@ -40,11 +41,11 @@ public class Product {
         this.name = name;
     }
 
-    public long getCategory() {
+    public Category getCategory() {
         return category;
     }
 
-    public void setCategory(long category) {
+    public void setCategory(Category category) {
         this.category = category;
     }
 
@@ -56,4 +57,3 @@ public class Product {
         this.price = price;
     }
 }
-
