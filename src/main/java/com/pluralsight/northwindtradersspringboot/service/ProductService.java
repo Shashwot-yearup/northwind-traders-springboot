@@ -2,8 +2,10 @@ package com.pluralsight.northwindtradersspringboot.service;
 
 import com.pluralsight.northwindtradersspringboot.model.Category;
 import com.pluralsight.northwindtradersspringboot.model.Product;
+import com.pluralsight.northwindtradersspringboot.model.Supplier;
 import com.pluralsight.northwindtradersspringboot.repository.CategoryRepository;
 import com.pluralsight.northwindtradersspringboot.repository.ProductRepository;
+import com.pluralsight.northwindtradersspringboot.repository.SupplierRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -15,13 +17,14 @@ public class ProductService {
     //Create the property for the repository
     private ProductRepository productRepository;
     private CategoryRepository categoryRepository;
+    private SupplierRepository supplierRepository;
 
     //Constructor for the repository
-    public ProductService(ProductRepository productRepository, CategoryRepository categoryRepository) {
+    public ProductService(ProductRepository productRepository, CategoryRepository categoryRepository, SupplierRepository supplierRepository) {
         this.productRepository = productRepository;
         this.categoryRepository = categoryRepository;
+        this.supplierRepository = supplierRepository;
     }
-
 
     public List<Product> getAllProducts() {
         //use the repository to get all the product from the database
@@ -30,12 +33,23 @@ public class ProductService {
 
     public Product createProduct(Product product) {
 
+        //category
         if (product.getCategory() != null) {
             long categoryId = product.getCategory().getCategoryId();
             Optional<Category> category = categoryRepository.findById(categoryId);
 
             if (category.isPresent()) {
                 product.setCategory(category.get());
+            }
+        }
+
+        //supplier
+        if (product.getSupplier() != null) {
+            long supplierId = product.getSupplier().getSupplierId();
+            Optional<Supplier> supplier = supplierRepository.findById(supplierId);
+
+            if (supplier.isPresent()) {
+                product.setSupplier(supplier.get());
             }
         }
 
@@ -51,6 +65,7 @@ public class ProductService {
             existingProduct.setName(product.getName());
         }
 
+        //category
         if (product.getCategory() != null) {
             Long categoryId = product.getCategory().getCategoryId();
             Optional<Category> category = categoryRepository.findById(categoryId);
@@ -62,6 +77,15 @@ public class ProductService {
 
         if (product.getPrice() != null) {
             existingProduct.setPrice(product.getPrice());
+        }
+
+        if (product.getSupplier() != null) {
+            Long supplierId = product.getSupplier().getSupplierId();
+            Optional<Supplier> supplier = supplierRepository.findById(supplierId);
+
+            if (supplier.isPresent()) {
+                existingProduct.setSupplier(supplier.get());
+            }
         }
 
         //save the existing product with updates
